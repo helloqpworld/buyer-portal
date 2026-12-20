@@ -1,13 +1,249 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>app</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка №853933 — кабинет покупателя (учебный прототип)</title>
+  <meta name="description" content="Кабинет покупателя: статус обработки заявки, подобранные товары, предварительный итог и учебный счёт. Все данные вымышленные.">
+  <meta name="theme-color" content="#0E2E37">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4C5C'/%3E%3Cpath d='M7 13h11a7 7 0 0 1 7 7v6' stroke='%2327C3D6' stroke-width='5' fill='none'/%3E%3Ccircle cx='25' cy='12' r='3.4' fill='%23F5A524'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <!-- Иконки (feather-стиль, без внешних зависимостей) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+      <symbol id="i-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+      <symbol id="i-logo" viewBox="0 0 32 32"><path d="M5 12h12a9 9 0 0 1 9 9v6" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/><rect x="2.5" y="6" width="4" height="12" rx="1.4" fill="currentColor"/><rect x="20" y="26" width="12" height="4" rx="1.4" fill="currentColor"/><circle cx="26" cy="11" r="3.2" fill="#F5A524"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Фон: чертёжная сетка + дрейфующие пятна + зерно -->
+  <div class="bg" aria-hidden="true">
+    <i class="glow g1"></i><i class="glow g2"></i><i class="grain"></i>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-in">
+      <a class="brand" href="#partial" aria-label="Учебный поставщик — кабинет покупателя">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="brand-tx"><b>Учебный поставщик</b><small>кабинет покупателя</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="chip c-amber top-chip" title="Все реквизиты и документы вымышленные"><span class="dot"></span>Учебные данные</span>
+        <button type="button" class="btn btn-primary btn-sm" data-invoice title="Скачать счёт PDF">
+          <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span class="btn-label">Счёт PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demobar" role="region" aria-label="Демонстрация состояний заявки">
+    <div class="container demobar-in">
+      <span class="demobar-label" title="Переключайте состояния, чтобы увидеть, как меняется интерфейс">
+        <svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Демо-состояния</span>
+      </span>
+      <div class="demobar-btns" id="demobar">
+        <button type="button" data-sc="received" title="Заявка только зарегистрирована, подбор ещё не начался">Получена</button>
+        <button type="button" data-sc="matching" title="Менеджер подбирает товары, счёт ещё не выставлен">Подбор</button>
+        <button type="button" data-sc="partial" title="Исходное состояние задания: 9 из 10 подобрано, счёт выставлен">Предложение + счёт</button>
+        <button type="button" data-sc="clarify" title="По позиции №10 требуется ответ покупателя">Уточнение</button>
+        <button type="button" data-sc="shipped" title="Счёт оплачен, заявка передана в отгрузку">Оплачено</button>
+      </div>
+      <button type="button" class="icon-btn" id="demoReset" aria-label="Сбросить демо к исходному состоянию" title="Сбросить демо">
+        <svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>
+      </button>
+      <span class="demobar-hint">переключайте — интерфейс меняется целиком</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <noscript><div class="data-warn"><p>Для работы прототипа нужен включённый JavaScript.</p></div></noscript>
+    <div class="data-warn" id="dataWarn" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><p id="dataWarnText"></p>
+    </div>
+
+    <!-- Шапка заявки -->
+    <section class="hero" aria-label="Заявка и текущий статус">
+      <div class="hero-main">
+        <p class="eyebrow">Кабинет покупателя · заявка от 18 декабря 2026</p>
+        <h1>Заявка <span class="hero-num">№ 853933</span></h1>
+        <div class="hero-chips">
+          <span class="chip" id="chipProc"><span class="dot"></span><span class="chip-tx"></span></span>
+          <span class="chip" id="chipPay"><span class="dot"></span><span class="chip-tx"></span></span>
+        </div>
+        <p class="hero-meta" id="heroMeta"></p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-lg" data-invoice>
+          <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span class="btn-label">Скачать счёт PDF</span>
+        </button>
+        <a class="btn btn-ghost-dark" href="mailto:sales@example.com?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%E2%84%96853933%20%E2%80%94%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8F">
+          <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Написать менеджеру
+        </a>
+      </div>
+      <div class="clarify" id="clarify" hidden></div>
+    </section>
+
+    <!-- Трубопровод этапов + панель «что происходит» -->
+    <section class="panel pipeline reveal" aria-label="Этапы обработки заявки">
+      <div class="panel-head">
+        <h2><svg class="ic h-ic" aria-hidden="true"><use href="#i-truck"/></svg>Как обрабатывается заявка</h2>
+        <p class="panel-sub">Оплата — отдельный этап: счёт можно оплатить, не дожидаясь конца подбора.</p>
+      </div>
+      <div class="steps" id="steps">
+        <div class="track" aria-hidden="true"><i class="track-fill"></i></div>
+        <ol class="step-list">
+          <li class="step" data-step="0"><span class="node"><span class="node-ic"></span></span><div class="step-tx"><b>Получена</b><small>Заявка в учётной системе</small></div></li>
+          <li class="step" data-step="1"><span class="node"><span class="node-ic"></span></span><div class="step-tx"><b>Подбор товаров</b><small>Ищем товары поставщиков</small></div></li>
+          <li class="step" data-step="2"><span class="node"><span class="node-ic"></span></span><div class="step-tx"><b>Предложение готово</b><small>Цены и счёт для покупателя</small></div></li>
+          <li class="step" data-step="3"><span class="node"><span class="node-ic"></span></span><div class="step-tx"><b>Отгрузка</b><small>После оплаты — в работу</small></div></li>
+        </ol>
+      </div>
+      <div class="act-grid">
+        <div class="act act-now"><span class="act-t">Сейчас</span><p id="actNow"></p></div>
+        <div class="act act-next"><span class="act-t">Что дальше</span><p id="actNext"></p></div>
+        <div class="act act-you" id="actYouCard"><span class="act-t">От вас</span><p id="actYou"></p></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="col-main">
+
+        <!-- Позиции -->
+        <section class="panel items reveal" id="items" aria-label="Позиции заявки">
+          <div class="panel-head items-head">
+            <h2><svg class="ic h-ic" aria-hidden="true"><use href="#i-file"/></svg>Позиции заявки <span class="count-badge" id="itemsTotalBadge"></span></h2>
+            <div class="mini-progress" role="progressbar" aria-label="Подобрано позиций" aria-valuemin="0" aria-valuemax="10" aria-valuenow="9" id="itemsProgress">
+              <span class="mini-track"><i id="itemsProgressFill"></i></span><b id="itemsProgressLabel"></b>
+            </div>
+          </div>
+          <p class="items-legend">В каждой строке — ваша исходная позиция и подобранный товар поставщика. Нажмите «⌄», чтобы увидеть артикул, расчёт и пояснение соответствия.</p>
+          <div class="tools">
+            <label class="search">
+              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="searchInput" placeholder="Поиск: название, артикул… ( / )" aria-label="Поиск по позициям" autocomplete="off">
+            </label>
+            <div class="fchips" id="filterChips" role="group" aria-label="Фильтр позиций">
+              <button type="button" data-filter="all">Все <b id="cAll"></b></button>
+              <button type="button" data-filter="matched">Подобрано <b id="cMatched"></b></button>
+              <button type="button" data-filter="pending">Ожидает <b id="cPending"></b></button>
+            </div>
+            <select id="sortSelect" aria-label="Сортировка позиций">
+              <option value="idx">Как в заявке</option>
+              <option value="desc">Сумма: по убыванию</option>
+              <option value="asc">Сумма: по возрастанию</option>
+            </select>
+            <button type="button" class="icon-btn" id="printBtn" aria-label="Распечатать заявку" title="Распечатать заявку">
+              <svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>
+            </button>
+          </div>
+
+          <div class="rows-head" aria-hidden="true">
+            <span>№</span><span>Позиция и предложение</span><span>Кол-во</span><span class="ta-r">Цена</span><span class="ta-r">Сумма</span><span>Отгрузка</span><span></span>
+          </div>
+          <ul class="rows" id="rows"></ul>
+          <div class="empty" id="empty" hidden>
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <p id="emptyText"></p>
+            <button type="button" class="btn btn-ghost btn-sm" id="emptyReset">Сбросить фильтры</button>
+          </div>
+          <div class="items-foot">
+            <span id="shownInfo"></span>
+            <span class="items-note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Позиции без предложения не входят в итог и счёт.</span>
+          </div>
+        </section>
+
+        <!-- Журнал -->
+        <section class="panel journal reveal" aria-label="Журнал заявки">
+          <div class="panel-head"><h2><svg class="ic h-ic" aria-hidden="true"><use href="#i-clock"/></svg>Журнал заявки</h2></div>
+          <ol class="j-list" id="journalList"></ol>
+        </section>
+      </div>
+
+      <aside class="rail" aria-label="Оплата, итог и реквизиты">
+
+        <section class="card payment reveal" aria-label="Оплата">
+          <div class="card-head"><h3>Оплата</h3><span class="chip" id="payChip"><span class="dot"></span><span class="chip-tx"></span></span></div>
+          <div class="pay-amount" id="payAmountWrap"><span class="pay-label" id="payAmountLabel"></span><b id="payAmount"></b></div>
+          <p class="pay-inv" id="payInvoiceRow"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span id="payInvoiceMeta"></span></p>
+          <p class="pay-paid" id="payPaidRow" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Оплата получена 20.12.2026</p>
+          <button type="button" class="btn btn-primary btn-block" data-invoice id="payBtn">
+            <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span class="btn-label">Скачать счёт PDF</span>
+          </button>
+          <p class="pay-hint" id="payHint"></p>
+        </section>
+
+        <section class="card total reveal" aria-label="Предварительный итог">
+          <div class="card-head"><h3>Предварительный итог</h3></div>
+          <b class="total-amount" id="totalAmount">—</b>
+          <p class="total-sub" id="totalSub"></p>
+          <div class="total-progress" aria-hidden="true"><i id="totalProgressFill"></i></div>
+          <p class="total-plabel" id="totalProgressLabel"></p>
+          <div class="note" id="totalNoteBox"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><p id="totalNote"></p></div>
+          <div class="bd">
+            <div class="bd-row"><span>Оценено позиций</span><b id="bdMatched"></b></div>
+            <div class="bd-row"><span>Ожидают подбора</span><b id="bdPending"></b></div>
+            <div class="bd-row"><span>НДС</span><b>не начисляется*</b></div>
+          </div>
+          <p class="footnote">* Учебные данные: отдельное начисление НДС не предусмотрено.</p>
+        </section>
+
+        <section class="card payer reveal" aria-label="Реквизиты плательщика">
+          <div class="card-head"><h3>Реквизиты плательщика</h3></div>
+          <div class="kv"><span class="kv-l">Организация</span><span class="kv-v">ООО «Учебный покупатель»</span></div>
+          <div class="kv"><span class="kv-l">ИНН</span><span class="kv-v mono">0000000000</span><button type="button" class="icon-btn sm" data-copy="0000000000" data-copy-label="ИНН" aria-label="Скопировать ИНН"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+          <div class="kv"><span class="kv-l">КПП</span><span class="kv-v mono">000000000</span><button type="button" class="icon-btn sm" data-copy="000000000" data-copy-label="КПП" aria-label="Скопировать КПП"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+          <div class="kv"><span class="kv-l">Адрес</span><span class="kv-v">Учебный адрес, дом 0</span></div>
+          <div class="kv"><span class="kv-l">Email</span><a class="kv-v link" href="mailto:buyer@example.com">buyer@example.com</a><button type="button" class="icon-btn sm" data-copy="buyer@example.com" data-copy-label="Email" aria-label="Скопировать email"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+          <p class="payer-note"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Реквизиты вымышленные (учебные).</p>
+        </section>
+
+        <section class="card manager reveal" aria-label="Ваш менеджер">
+          <div class="card-head"><h3>Ваш менеджер</h3></div>
+          <div class="mgr">
+            <span class="avatar" aria-hidden="true">ИС</span>
+            <div><b>Ирина Соколова</b><small>ведёт заявку №853933</small></div>
+          </div>
+          <a class="btn btn-ghost btn-block btn-sm" href="mailto:sales@example.com?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%E2%84%96853933">
+            <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>sales@example.com
+          </a>
+          <p class="mgr-phone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="mono" title="Учебный номер">+7 900 000-00-00</span><small>учебный номер</small></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><b>Учебный прототип кабинета покупателя.</b> Все реквизиты, товары и документы вымышленные; счёт не предназначен для оплаты.</p>
+    <p class="mono">Заявка №853933 · счёт DEMO-853933 · демо без бэкенда</p>
+  </footer>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Уведомления" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
 </html>
