@@ -68,6 +68,7 @@
 # из корня репозитория
 python3 -m http.server 8000
 # открыть http://localhost:8000
+```
 
 ## Публикация (Vercel)
 
